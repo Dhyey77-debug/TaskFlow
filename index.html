@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TaskFlow Pro</title>
+
+<link rel="stylesheet" href="css/style.css">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+
+<nav class="navbar">
+
+<div class="logo">
+<i class="fa-solid fa-layer-group"></i>
+<span>TaskFlow Pro</span>
+</div>
+
+<div class="nav-actions">
+
+<div class="search-box">
+<i class="fa-solid fa-magnifying-glass"></i>
+<input
+type="text"
+id="searchInput"
+placeholder="Search tasks..."
+>
+</div>
+
+<button id="themeToggle">
+<i class="fa-solid fa-moon"></i>
+</button>
+
+</div>
+
+</nav>
+
+<!-- HERO -->
+
+<section class="hero">
+
+<h1>Advanced Task Management System</h1>
+
+<p>
+Organize, track and manage your tasks with
+a professional Kanban workflow.
+</p>
+
+</section>
+
+<!-- STATS -->
+
+<section class="stats">
+
+<div class="stat-card">
+<h3>Total Tasks</h3>
+<h2 id="totalTasks">0</h2>
+</div>
+
+<div class="stat-card">
+<h3>Completed</h3>
+<h2 id="completedTasks">0</h2>
+</div>
+
+<div class="stat-card">
+<h3>Pending</h3>
+<h2 id="pendingTasks">0</h2>
+</div>
+
+<div class="stat-card">
+<h3>Overdue</h3>
+<h2 id="overdueTasks">0</h2>
+</div>
+
+</section>
+
+<!-- CONTROLS -->
+
+<section class="controls">
+
+<button id="openModalBtn" class="primary-btn">
+<i class="fa-solid fa-plus"></i>
+Add Task
+</button>
+
+<select id="priorityFilter">
+<option value="">All Priorities</option>
+<option value="High">High</option>
+<option value="Medium">Medium</option>
+<option value="Low">Low</option>
+</select>
+
+<select id="statusFilter">
+<option value="">All Status</option>
+<option value="todo">To Do</option>
+<option value="progress">In Progress</option>
+<option value="done">Done</option>
+</select>
+
+<button id="exportBtn">
+<i class="fa-solid fa-download"></i>
+Export
+</button>
+
+<label class="import-btn">
+<i class="fa-solid fa-upload"></i>
+Import
+<input type="file" id="importFile" hidden>
+</label>
+
+</section>
+
+<!-- KANBAN -->
+
+<section class="board">
+
+<div class="column" data-status="todo">
+
+<div class="column-header">
+<h2>To Do</h2>
+<span id="todoCount">0</span>
+</div>
+
+<div id="todoTasks" class="task-container"></div>
+
+</div>
+
+<div class="column" data-status="progress">
+
+<div class="column-header">
+<h2>In Progress</h2>
+<span id="progressCount">0</span>
+</div>
+
+<div id="progressTasks" class="task-container"></div>
+
+</div>
+
+<div class="column" data-status="done">
+
+<div class="column-header">
+<h2>Done</h2>
+<span id="doneCount">0</span>
+</div>
+
+<div id="doneTasks" class="task-container"></div>
+
+</div>
+
+</section>
+
+<!-- CALENDAR -->
+
+<section class="calendar-section">
+
+<div class="calendar-card">
+
+<h2>
+<i class="fa-solid fa-calendar-days"></i>
+Task Calendar
+</h2>
+
+<input type="date" id="calendarDate">
+
+<div id="calendarTasks"></div>
+
+</div>
+
+</section>
+
+<!-- MODAL -->
+
+<div class="modal" id="taskModal">
+
+<div class="modal-content">
+
+<div class="modal-header">
+
+<h2>Create Task</h2>
+
+<button id="closeModal">
+<i class="fa-solid fa-xmark"></i>
+</button>
+
+</div>
+
+<form id="taskForm">
+
+<input
+type="text"
+id="taskTitle"
+placeholder="Task Title"
+required
+>
+
+<textarea
+id="taskDescription"
+placeholder="Task Description"
+required
+></textarea>
+
+<input
+type="text"
+id="assignedTo"
+placeholder="Assigned To"
+required
+>
+
+<select id="priority">
+
+<option value="High">High Priority</option>
+<option value="Medium">Medium Priority</option>
+<option value="Low">Low Priority</option>
+
+</select>
+
+<input
+type="date"
+id="dueDate"
+required
+>
+
+<button type="submit" class="primary-btn">
+Create Task
+</button>
+
+</form>
+
+</div>
+
+</div>
+
+<!-- NOTIFICATION -->
+
+<div id="notification" class="notification">
+Task Saved Successfully
+</div>
+
+<!-- FOOTER -->
+
+<footer>
+
+<p>
+© 2025 TaskFlow Pro |
+Advanced Task Management System
+</p>
+
+</footer>
+
+<script src="js/app.js"></script>
+
+</body>
+</html>
